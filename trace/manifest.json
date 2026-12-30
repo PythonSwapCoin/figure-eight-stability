@@ -1,0 +1,52 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-14359",
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "harness": "Claude Code 2.1.358 (desktop app, Windows 11)",
+  "started": "2026-12-28T14:08:52Z",
+  "ended": "2026-12-30T13:43:35Z",
+  "events": 1386,
+  "events_with_time": 1386,
+  "complete": false,
+  "omitted": [
+    "1832 of the 2398 tool calls that the session made until 30 December 2026, 13:45 UTC: work on the text, the figures and the pages, publication, other questions that ran in between, functions of the app, looks at the laptop itself. Inside each part a note marks the place, the number of steps and the reason.",
+    "The user's messages. At three places a short remark in brackets says what was asked. They contain no mathematics: the user chose the problem with the model, decided about the next steps, and asked for the check in Lean and for the case in which one body is moved.",
+    "The model's internal reasoning. The original file holds hardly any of it in readable form. The model's messages, all commands of the chosen steps and seven technical summaries that it wrote during the work are included.",
+    "Parts of the seven automatic summaries that do not concern the mathematics; all other automatic summaries.",
+    "Long outputs are shortened to about 3,000 characters (500 where the model read its own files again); the place is marked in the text.",
+    "Text of web pages and of papers by other people. Titles and links are kept.",
+    "In 12 commands, a part that concerns something else is replaced by [...].",
+    "The steps of the second instance that reviewed the Lean file (70 commands). Its brief and its report are included."
+  ],
+  "removed": {
+    "email address": 4,
+    "message of the app inside an output": 118,
+    "path of a temporary folder": 66,
+    "path of another folder": 5,
+    "path of the Python folder": 33,
+    "path of the home folder": 89,
+    "path of the notes folder": 10,
+    "path of the programs folder": 6,
+    "path of the project folder": 901,
+    "path of the session folder": 1,
+    "user name of the laptop": 284
+  },
+  "unreadable_lines": 0,
+  "kind": "session",
+  "sources": [
+    {
+      "name": "session file of Claude Code, copied on 30 December 2026 while the session was still open",
+      "sha256": "86a157870896c216cda71a82a0e9ce5b94917c2586f0bcbdb6801007219a285f",
+      "records": 28246
+    },
+    {
+      "name": "session file of the second instance (reviewer of the Lean file)",
+      "sha256": "889de0b9d6741195ef38b38830bc8edfe8aff7a6debf7392dac315061c327953",
+      "records": 294
+    }
+  ],
+  "truncated_events": 248,
+  "converter": "own script; format of https://openrsi.foundation/openrsi-physics/trace/TRACE_FORMAT.md"
+}

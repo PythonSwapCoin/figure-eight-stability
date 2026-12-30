@@ -113,7 +113,7 @@ All other references are in the paper.
 
 ## How this was made
 
-Luciano Lilloy chose the problem and directed the work. The derivations, the programs and the text were produced with the AI system Claude (model Claude Opus 5.6, in Claude Code), on one laptop, between 28 and 30 December 2026. [`log.md`](log.md) tells what was done when, and what went wrong on the way.
+Luciano Lilloy chose the problem and directed the work. The derivations, the programs and the text were produced with the AI system Claude (model Claude Opus 5.6, in Claude Code), on one laptop, between 28 and 30 December 2026. [`log.md`](log.md) tells what was done when, and what went wrong on the way. [`trace/`](trace/) has excerpts from the record of the session itself, with the original times.
 
 ## Licence
 

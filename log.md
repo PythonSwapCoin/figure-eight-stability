@@ -1,7 +1,7 @@
 # Work log
 
 Problem PC-14359. Luciano Lilloy chose the problem and directed the work; the AI system Claude (Claude Opus 5.6 in Claude Code) did the derivations, the programs, the computing and the text on one laptop (Intel i7-13650HX, 14 cores, 16 GB).
-Times are UTC, taken from the record of the session. The proof took about 8 hours of work in all, the computing included; the first complete version (nine orbits, nudges in the plane) about 5 hours.
+Times are UTC, taken from the record of the session. Excerpts of that record are in [`trace/`](trace/). The proof took about 8 hours of work in all, the computing included; the first complete version (nine orbits, nudges in the plane) about 5 hours.
 Commands are in `README.md` ("Step by step"); logs of the final runs are in `results/log/` and `check/*.txt`.
 
 ## 28 December 2026: the problem itself
