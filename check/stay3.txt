@@ -1,0 +1,14 @@
+nudge 4 (random): spin 2.44 eps, change of scale -0.00031, largest distance after laps: 1: 0.00088, 10: 0.00111, 100: 0.00111, 1000: 0.00111 | energy error 2e-13 [12 s]
+nudge 2 (random): spin 2.01 eps, change of scale +0.00014, largest distance after laps: 1: 0.00089, 10: 0.00103, 100: 0.00103, 1000: 0.00104 | energy error -4e-13 [12 s]
+nudge 0 (random): spin 2.17 eps, change of scale +0.00016, largest distance after laps: 1: 0.00082, 10: 0.00088, 100: 0.00089, 1000: 0.00089 | energy error -4e-13 [12 s]
+nudge 1 (worst direction): spin 4.58 eps, change of scale +0.00020, largest distance after laps: 1: 0.00225, 10: 0.00227, 100: 0.00229, 1000: 0.00229 | energy error -3e-13 [13 s]
+nudge 3 (worst direction): spin 5.04 eps, change of scale -0.00052, largest distance after laps: 1: 0.00206, 10: 0.00236, 100: 0.00236, 1000: 0.00240 | energy error -4e-13 [13 s]
+nudge 6 (random): spin 1.86 eps, change of scale -0.00023, largest distance after laps: 1: 0.00071, 10: 0.00075, 100: 0.00083, 1000: 0.00083 | energy error 3e-13 [12 s]
+nudge 5 (worst direction): spin 4.77 eps, change of scale -0.00016, largest distance after laps: 1: 0.00212, 10: 0.00224, 100: 0.00228, 1000: 0.00228 | energy error -5e-13 [12 s]
+nudge 8 (random): spin 1.09 eps, change of scale -0.00011, largest distance after laps: 1: 0.00033, 10: 0.00037, 100: 0.00039, 1000: 0.00050 | energy error -5e-13 [12 s]
+nudge 7 (worst direction): spin 4.88 eps, change of scale -0.00028, largest distance after laps: 1: 0.00201, 10: 0.00230, 100: 0.00233, 1000: 0.00234 | energy error -5e-13 [12 s]
+nudge 9 (worst direction): spin 4.52 eps, change of scale +0.00040, largest distance after laps: 1: 0.00238, 10: 0.00238, 100: 0.00243, 1000: 0.00270 | energy error 9e-14 [12 s]
+
+real	0m37.557s
+user	0m0.060s
+sys	0m0.015s

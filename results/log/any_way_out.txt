@@ -1,0 +1,23 @@
+  t=0.0625  positions 0.00402  velocities 0.00738
+  t=0.1250  positions 0.00421  velocities 0.00840
+  t=0.1875  positions 0.00452  velocities 0.00966
+  t=0.2500  positions 0.00496  velocities 0.01115
+  t=0.3125  positions 0.00559  velocities 0.01286
+  t=0.3750  positions 0.00640  velocities 0.01471
+  t=0.4375  positions 0.00727  velocities 0.01654
+  t=0.5000  positions 0.00818  velocities 0.01814
+  t=0.5625  positions 0.00908  velocities 0.01927
+  t=0.6250  positions 0.00994  velocities 0.01981
+  t=0.6875  positions 0.01071  velocities 0.02005
+  t=0.7500  positions 0.01138  velocities 0.01998
+  t=0.8125  positions 0.01196  velocities 0.01947
+  t=0.8750  positions 0.01245  velocities 0.01860
+  t=0.9375  positions 0.01284  velocities 0.01740
+  t=1.0000  positions 0.01314  velocities 0.01605
+  t=1.0625  positions 0.01336  velocities 0.01468
+  t=1.1250  positions 0.01350  velocities 0.01338
+OUT: R1=1.5900e-03 R2=1.6900e-03 s=8.9000e-04 : positions within 0.01350, velocities within 0.02005
+
+real	0m18.631s
+user	0m0.000s
+sys	0m0.000s

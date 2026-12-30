@@ -1,0 +1,27 @@
+eight: rotation numbers -0.2980925290047501224238 0.00842272470813137798256  (linear part is a rotation up to 1.9e-28, imaginary parts 9.7e-26, gradient test 1.0e-27)
+    N20=0.04047966438999183  N11=3.502161216539148  N02=-18.76217463603252  N30=0.1141341270755692  N21=3.245001330737734  N12=7535.119099222127  N03=-55423.00033253488
+    against nf_eight_12.pkl: largest difference / claimed error = 3.45e-02, largest relative difference 3.6e-16
+moth1: rotation numbers 0.1590129389037642508104 0.4918813053659557602824  (linear part is a rotation up to 1.7e-26, imaginary parts 8.9e-23, gradient test 2.9e-25)
+    N20=-21.81509522050521  N11=-40.78857787125724  N02=-4.969259671367376  N30=6535.419292347113  N21=62886.08511857007  N12=-402.1438934710459  N03=456.2504925460299
+    against nf_moth1_18.pkl: largest difference / claimed error = 4.18e-02, largest relative difference 7.4e-16
+moth2: rotation numbers 0.08863103190068032706306 0.108450610773644515704  (linear part is a rotation up to 8.5e-26, imaginary parts 2.2e-19, gradient test 3.0e-25)
+    N20=-69.6176687837512  N11=-290.9220152518503  N02=5.749607163623287  N30=-50733.71135695696  N21=-1203737.49817001  N12=709267.3278258899  N03=-20908.17765289352
+    against nf_moth2_18.pkl: largest difference / claimed error = 2.43e-02, largest relative difference 7.1e-16
+butterfly3: rotation numbers 0.001736338387667492370754 -0.3787283643937921898395  (linear part is a rotation up to 1.7e-22, imaginary parts 2.5e-15, gradient test 1.8e-17)
+    N20=-31.1654049690628  N11=-0.001639572014193304  N02=-0.777541811675771  N30=-559358.6790685249  N21=43.6267792606875  N12=-26.85688114795056  N03=-12.35661255136605
+    against nf_butterfly3_18.pkl: largest difference / claimed error = 6.93e-11, largest relative difference 5.9e-16
+h9: rotation numbers -0.2899967859473458801941 -0.2797618523346963009718  (linear part is a rotation up to 9.6e-27, imaginary parts 6.4e-19, gradient test 5.8e-26)
+    N20=-691.5719117101286  N11=733.2022555157774  N02=587.0734606756161  N30=5717683.750668247  N21=199552484.0721491  N12=253896872.5194396  N03=19927500.6910516
+    against nf_h9_18.pkl: largest difference / claimed error = 3.50e-02, largest relative difference 7.3e-16
+h10: rotation numbers 0.02895706628639853682229 -0.1829850594204575991727  (linear part is a rotation up to 4.3e-25, imaginary parts 1.8e-14, gradient test 5.0e-23)
+    N20=-1177.311203745353  N11=197.9104976515426  N02=17.69385421475856  N30=-50680188.31155673  N21=-26142647.12871216  N12=-8512994.159281542  N03=48512.39341611258
+    against nf_h10_18.pkl: largest difference / claimed error = 2.43e-05, largest relative difference 1.1e-16
+m97_80: rotation numbers 0.2396456114618496817458 -0.1272312392971476198043  (linear part is a rotation up to 8.6e-26, imaginary parts 2.7e-19, gradient test 7.5e-27)
+    N20=-24.00478442023069  N11=472.1985967403196  N02=103.9103839868341  N30=1926.68060882795  N21=13132655.75932339  N12=26383780.75086571  N03=3304866.309835308
+    against nf_m97_80_18.pkl: largest difference / claimed error = 5.35e-02, largest relative difference 7.1e-16
+m31_16: rotation numbers 0.4084006626027526437067 0.3745100613659726152345  (linear part is a rotation up to 1.0e-26, imaginary parts 3.8e-20, gradient test 5.3e-27)
+    N20=-42.14536261098292  N11=-315.1585447323215  N02=-365.6359004435588  N30=20896.65865016319  N21=1487117.579171604  N12=-2232162.142220931  N03=-3455896.576930425
+    against nf_m31_16_18.pkl: largest difference / claimed error = 3.06e-02, largest relative difference 6.9e-16
+bumblebee: rotation numbers -0.03250741479025381980565 0.137148430657094990977  (linear part is a rotation up to 1.9e-26, imaginary parts 9.4e-21, gradient test 1.9e-24)
+    N20=21.22283458529587  N11=-106.7520403263947  N02=773.6475380589863  N30=14419.379757646  N21=-2106.147477174255  N12=2412147.055537096  N03=-4329852.848868331
+    against nf_bumblebee_18.pkl: largest difference / claimed error = 3.96e-02, largest relative difference 7.5e-16

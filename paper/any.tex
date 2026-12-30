@@ -1,0 +1,71 @@
+\section{Nudges in any direction}\label{sec:any}
+A general nudge gives the system a small angular momentum $L$, and the motion leaves the plane. This section proves Theorem \ref{thm:any}. The scheme is the one of Sections \ref{sec:poly} and \ref{sec:phys}: a return map, approximate integrals, and estimates for the way in and for the way out. (The exponential bound is not extended to this case.)
+
+\subsection{Section and coordinates}
+Now $x_i,p_i\in\mathbb R^3$, and $C=B-A=x_3-x_2$. In space the bodies need not be in line at any time. We say that a motion near the figure-eight crosses the section when, close to one of the six instants per period at which the three bodies of the figure-eight are in line,
+\begin{equation}\label{eq:sec}
+(A\times B)\cdot(A\times p_3)=0 ,
+\end{equation}
+that is, when the parts of $B$ and of $p_3$ that are orthogonal to $A$ are orthogonal to each other. For motions in a plane near the figure-eight this is the condition $A\times B=0$ used before. (The function in \eqref{eq:sec} is also zero where $p_3$ is parallel to $A$. These instants are well separated from the crossings and do not count.) After the relabelling $(1,2,3)\to(2,3,1)$ it reads, in the old labels, $(A\times B)\cdot(C\times p_1)=0$. At a crossing we use the orthonormal frame $e_1=A/|A|$, $e_3=A\times p_3/|A\times p_3|$, $e_2=e_3\times e_1$. Then
+\begin{equation*}
+A=Q_1e_1,\qquad B=Q_2e_1+b\,e_3,\qquad p_2=P_1e_1+q'e_2+q\,e_3,\qquad p_3=P_2e_1+q''e_2 .
+\end{equation*}
+Let $L_i=L\cdot e_i$ be the components of $L=A\times p_2+B\times p_3$. When $Q$, $P$, $b$ and $q$ are given, the energy and $L_3$ determine $q'$ and $q''$. We put
+\begin{equation*}
+\lambda_3=L_3,\qquad (b,q)^t=W(\lambda_1,\lambda_2)^t,\qquad (Q,P)^t=X_*+T(z+c\lambda_3),
+\end{equation*}
+with a constant matrix $W$ such that $(L_1,L_2)$ is $(\lambda_1,\lambda_2)$ turned by a constant angle, up to terms of higher order, and a constant vector $c\in\mathbb R^4$. So a state of given energy, up to translations and rotations in space, has the seven coordinates $(z,\lambda)\in\mathbb C^2\times\mathbb R^3$, and $z$ has the same meaning as before when $\lambda=0$. Let $G$ be the map from one crossing to the next, followed by the relabelling. The vector $c$ is chosen such that the linear part of $G$ at the figure-eight, $z=0$, $\lambda=0$, is
+\begin{equation*}
+z_j\mapsto e^{2\pi i\alpha_j}z_j,\qquad(\lambda_1,\lambda_2,\lambda_3)\mapsto(\lambda_1,-\lambda_2,-\lambda_3).
+\end{equation*}
+(After a sixth of the period the relabelled picture is the mirror image of the first one, so $e_3$ is reversed.)
+
+Three exact properties are used. The length $|L|$ is the same at all crossings. The reflection in the plane of $e_1$ and $e_2$ shows that $G$ commutes with $(\lambda_1,\lambda_2)\mapsto(-\lambda_1,-\lambda_2)$. And reversing all velocities and exchanging the bodies $1$ and $2$ maps the section to itself and conjugates $G$ to $G^{-1}$; in our coordinates this is $z_j\mapsto c_j\bar z_j$, $|c_j|=1$, and $\lambda_3\mapsto-\lambda_3$, so that $|z_1|$, $|z_2|$ and $|\lambda|$ are preserved. (The programs use rounded values of $X_*$, $T$, $W$ and $c$, so in their coordinates this holds up to relative errors of about $10^{-16}$. The bounds of Propositions \ref{prop:phys} and \ref{prop:any} and all lap numbers were rounded in the safe direction by much more than that.)
+
+\subsection{Enclosure and approximate integrals}
+The map $G$ was enclosed with method A, in the algebra of power series in the seven variables, to degree $16$ on the polydisc $|x_j|,|y_j|\le2^{-8}$, $|\lambda_i|\le2^{-9}$. A function then has $245\,157$ coefficients, and by the reflection about half of them vanish. The flow was divided into $14$ steps with Taylor series of order $30$ in time. In variables scaled to the polydisc, the bound of the total error of each component is \AnyMapErr. (The function $(A\times B)\cdot(C\times p_1)$ has another zero, near $t=0.35$, where $p_1$ is parallel to $C$. The map $G$ belongs to the zero near a sixth of the period, $1.0543$, which is isolated by the contraction argument.)
+
+There are polynomials $J^{(1)}=|z_1|^2+\dots$ and $J^{(2)}=|z_2|^2+\dots$ of degree $14$ in the seven variables for which $J^{(j)}\circ G-J^{(j)}$ is very small. We found them numerically by solving the homological equation degree by degree. Because of the multipliers $\pm1$ of the spin this equation has a large kernel; the part of $J^{(j)}$ in the kernel was determined from the solvability in the next degree, and what remained free was used to make the next terms small. The proof does not depend on how the polynomials were found. It uses explicit polynomials, whose coefficients are floating-point numbers, and the following lemma. For $a,a',s\ge0$ let $D(a,a',s)$ be the set $|z_1|\le a$, $|z_2|\le a'$, $|\lambda|\le s$.
+
+\begin{lemma}\label{lem:any}
+Let $D=D(R_1,R_2,s)$ and let $g_1,g_2\in[1,1.1]$, $\delta_j$, $h_j$, $h'_j$ and $\kappa<1$ be numbers with the following properties.
+(a) On $D$: $|J^{(j)}\circ G-J^{(j)}|\le\delta_j$, $|z_j\circ G|\le g_jR_j$ for $j=1,2$, and $|\lambda_i\circ G|\le1.1\,s$ for $i=1,2,3$.
+(b) $|J^{(j)}-|z_j|^2|\le h_j$ on $D(r_1,r_2,s)$ and $|J^{(j)}-|z_j|^2|\le h'_j$ on $D(g_1R_1,g_2R_2,s)$.
+(c) $\big||L|-|\lambda|\big|\le\kappa|\lambda|$ where $|z_j|\le1.1R_j$ and $|\lambda_i|\le1.1\,s$.
+Then a motion that starts at a crossing with $|z_1|\le r_1$, $|z_2|\le r_2$ and $|\lambda|\le s\,(1-\kappa)/(1+\kappa)$ is in $D$ at all crossings during at least
+\begin{equation*}
+N=\min_{j=1,2}\ \frac{R_j^2-r_j^2-h_j-h'_j}{6\,\delta_j}
+\end{equation*}
+laps.
+\end{lemma}
+\begin{proof}
+Let $u$ be the starting point and $n$ the first index with $G^n(u)\notin D$. By (a), $G^n(u)$ is in the set of (c). Since $|L|$ is conserved, $|\lambda|\le|L|/(1-\kappa)\le s$ at the point $G^n(u)$. So $|z_j|>R_j$ there for $j=1$ or $j=2$, and $G^n(u)\in D(g_1R_1,g_2R_2,s)$. Hence $R_j^2<J^{(j)}(G^n(u))+h'_j\le J^{(j)}(u)+n\delta_j+h'_j\le r_j^2+h_j+n\delta_j+h'_j$. Six steps are one lap.
+\end{proof}
+
+\subsection{The bounds}
+Write $G=p+\Delta$, where $p$ is the stored polynomial of degree $16$. The composition $J^{(j)}\circ p$ is computed up to degree $18$. The supremum on $D$ of the terms of $J^{(j)}\circ p-J^{(j)}$ is bounded separately for each triple of degrees in $z_1$, $z_2$ and $\lambda$, by the smaller of two numbers: the sum of the absolute values of the coefficients with respect to $z$, $\bar z$ and $\lambda$, and a Cauchy--Schwarz bound. The terms of degree above $18$ are bounded by majorants, the effect of $\Delta$ by the mean value theorem and the error bounds of the enclosure, and the rounding errors a priori. In the same way one gets $g_j$, $h_j$, $h'_j$; the number $\kappa$ comes from an enclosure of $L$ on the section, and it is at most \KappaAny. Table \ref{tab:any} shows the result for several sizes $\varepsilon$ of the nudge, with $r_1=\CinRa\,\varepsilon$, $r_2=\CinRb\,\varepsilon$ and $|\lambda|\le\CinRs\,\varepsilon$ at the start. (Below $\varepsilon=10^{-4}$ the lap numbers are limited by rounding errors only.)
+
+\input{tab_any.tex}
+
+\begin{proposition}\label{prop:any}
+(i) Let the state of the three bodies be obtained from the figure-eight, at any phase, by changing positions and velocities by arbitrary vectors in space of length at most $\varepsilon_\circ=\epsAny$. Then the energy changes by a relative amount of at most \ScaleAnyE, and the motion passes through the section, at the crossing nearest to the given phase and less than $0.6$ units of time away, at a point which after rescaling to the energy of the figure-eight has $|z_1|\le\CinA\,\varepsilon_\circ$, $|z_2|\le\CinB\,\varepsilon_\circ$ and $|\lambda|\le\CinS\,\varepsilon_\circ$. The same holds for smaller $\varepsilon_\circ$ with the same constants.
+
+(ii) A motion with the energy of the figure-eight that passes through the section at a point with $|z_1|\le\OutRa$, $|z_2|\le\OutRb$ and $|\lambda|\le\OutS$ stays, up to its next and since its previous crossing, within \StayAny\ of the figure-eight that starts at the same time, in the frame in which the centre of mass is at rest and the axes $e_1,e_2,e_3$ of the crossing coincide. The velocities differ by at most \VelAny. The time to the next crossing and since the previous one is at least \StepAny.
+\end{proposition}
+\begin{proof}
+These are finite computations with method A, as in Proposition \ref{prop:phys}. For (i) the unknowns are the phase and the twelve components of the relative displacements; the half of the sixth of the period before a crossing is divided into $80$ parts, and time reversal gives the other half. The linear part $u=\varepsilon A(\tau)d$, where $d$ is in a product of six unit balls of $\mathbb R^3$, is bounded with weights as before, separately for $z_1$, $z_2$ and $\lambda$; there is no condition on the angular momentum any more. For (ii) the unknowns are the seven coordinates, and the flow is enclosed until $t=1.125$, beyond the next crossing, and the time of this crossing is enclosed as a function of the seven coordinates.
+\end{proof}
+
+Theorem \ref{thm:any} follows. After rescaling, the nudged motion passes a crossing near the instant of the nudge at a point with the bounds of (i). By Lemma \ref{lem:any} and Table \ref{tab:any} it stays in $D(R_1,R_2,s)$ at all crossings during the next \NlapsAny\ laps, and by time reversal also during the \NlapsAny\ laps before. The values of $R_1$, $R_2$ and $s$ are below those of (ii), which controls the motion between the crossings.
+
+\subsection{Only one body is moved}\label{sec:one}
+Theorem \ref{thm:any} allows for the worst combination of six nudges: three displacements and three changes of the velocity. If only one body is displaced, it may be displaced further, and the time is longer.
+
+\begin{corollary}[one body moved]\label{cor:one}
+Take the figure-eight at any instant. Displace one of the three bodies by a vector in space of length at most $\epsOne$, and change nothing else. Then the statement of Theorem \ref{thm:any} holds, with the same distance and the same change of scale, during at least \NlapsOne\ laps, in the future as well as in the past.
+\end{corollary}
+\begin{proof}
+The computation for part (i) of Proposition \ref{prop:any} was repeated with one displacement in place of the six vectors. The linear part is then bounded by the largest singular value of the three columns that belong to one body; the worst of the three bodies counts. With $\varepsilon=\epsOne$ the result is $|z_1|\le\ConeA\,\varepsilon$, $|z_2|\le\ConeB\,\varepsilon$ and $|\lambda|\le\ConeS\,\varepsilon$ at the crossing nearest to the given phase, and a relative change of the energy of at most \EnergyOne. Lemma \ref{lem:any} with $R_1=\RoneA$, $R_2=\RoneB$, $s=\RoneS$, $\delta_1=\DoneA$ and $\delta_2=\DoneB$ (rounded up) gives the number of laps. The values of $R_1$, $R_2$ and $s$ do not exceed those of part (ii) of Proposition \ref{prop:any}, and the change of the energy is smaller than there, so the rest of the proof is the same.
+\end{proof}
+
+For three solar masses and the astronomical unit the displacement is \NudgeKmOne\ km, seven times the diameter of the Earth, and \NlapsOne\ laps take at least \NyearsOne\ years.

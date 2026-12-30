@@ -1,0 +1,13 @@
+unchanged file                                                                                 ACCEPTED   [17 s]
+any direction: 16.5 instead of 16.4 billion years                                              rejected   [16 s]   : linarith failed to find a contradiction
+any direction: nudge 1.69e-4 instead of 1.68e-4                                                rejected   [16 s]   : Type mismatch: After simplification, term
+any direction: distance 0.0135 instead of 0.0136                                               rejected   [15 s]   : Type mismatch: After simplification, term
+any direction: change of the approximate integral per step 1 per cent larger                   rejected   [12 s]   : unsolved goals
+any direction: the spin is not conserved                                                       rejected   [17 s]   : unsolved goals
+one body: 42 instead of 40 billion years                                                       rejected   [37 s]   : linarith failed to find a contradiction
+one body: moved by 5.98e-4 instead of 5.97e-4                                                  rejected   [35 s]   : Type mismatch: After simplification, term
+one body: change of the approximate integral per step 1 per cent larger                        rejected   [18 s]   : unsolved goals
+plane: 180 instead of 178 billion years                                                        rejected   [17 s]   : linarith failed to find a contradiction
+plane: distance 0.0110 instead of 0.0111                                                       rejected   [16 s]   : Type mismatch: After simplification, term
+plane: nudges that give the system spin                                                        rejected   [18 s]   (lean.unknownIdentifier): Unknown identifier `spinless`
+plane: change of the approximate integral per step 60 per cent larger (up to 50 per cent fits) rejected   [17 s]   : unsolved goals

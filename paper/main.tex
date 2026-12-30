@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cN}{\mathcal N}
+\input{numbers.tex}
+
+\title{How long does a nudged figure-eight stay together?\\ Certified stability times for periodic three-body orbits}
+\author{Luciano Lilloy}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three equal masses can chase each other for ever along a single figure-eight curve. The orbit is known to be linearly stable and to be surrounded by invariant tori, but in this problem invariant tori do not form barriers: a slightly perturbed motion could in principle find a way out. We prove explicit lower bounds for the time this takes. In canonical coordinates in which the linearised return map is a pair of rotations, every point of the ball of radius $r$ stays in a ball of radius $\max(2r,\EightC\,r^{1/3})$ for at least $\exp(\Eightc\,r^{-2/3})$ periods, for \emph{every} $0<r\le\EightRmax$. For radii of practical size other bounds are much better: \NlapsMain\ periods for $r=\rMain$. We also certify what this radius means for the bodies. If they were three stars like the Sun, with one astronomical unit as unit of length, then every star could be displaced by \NudgeKmAny\ km and have its velocity changed by \NudgeMsAny\ m/s, both in any direction in space, and for the next \NyearsAnyBn\ billion years, longer than the present age of the universe, every star would stay within \StayAnyPct\ per cent of that unit of its place on the figure-eight, up to a rotation of the whole picture and a change of its scale by at most \ScaleAnyPct\ per cent. If only one star is displaced, by up to \NudgeKmOne\ km or seven times the diameter of the Earth, the same holds for \NyearsOneBn\ billion years. For nudges in the plane that give the system no net spin the numbers are \NudgeKm\ km, \NudgeMs\ m/s and \NyearsBn\ billion years. The same method gives an exponential bound for \NexpOf\ linearly stable orbits in problem PC-14359 of the Physics Commons list. The proofs are computer assisted: all orbit data are enclosed with rigorous error bounds. For motions in a plane this was done by two independent programs that agree; for motions in space it was done by one, and the result was compared with separate integrations in 50-digit arithmetic. The last step, which takes the computed bounds as given and ends with the statement about the bodies, was also checked with the proof assistant Lean. The exponential bound rests on a normal form of finite order and on a check, with numbers, that the energy cannot stay constant along any resonant direction up to third order.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The question}
+In 1993 Moore found numerically, and in 2000 Chenciner and Montgomery proved, that three equal masses can move under Newton's law along one common closed curve in the shape of an eight, each following the next at a third of the period \cite{moore,cm}. Sim\'o found numerically that this orbit is stable \cite{simo}, which is rare among periodic three-body orbits. Its linear stability was then proved, by different methods, by Kapela and Sim\'o (for motions in the plane without angular momentum) and by Roberts \cite{ks07,roberts}. Kapela and Sim\'o also proved that, among the motions in the plane with its energy and without angular momentum, it is surrounded by many invariant tori \cite{ks17}.
+
+Does this mean that a real figure-eight, slightly nudged, stays together for ever? Nobody knows. After removing the symmetries and fixing the energy, the motion near the orbit is described by a symplectic map in \emph{four} dimensions, and a two-dimensional torus does not separate a four-dimensional space. Between the tori there is a connected web of resonances along which a motion may drift away (Arnold diffusion). Whether this happens near the figure-eight is an open question. What can be proved is that the drift, if it exists, is slow. General theorems of Nekhoroshev type \cite{nek} say ``exponentially slow'' near an elliptic equilibrium \cite{fgb,niederman98,bfg,bfnsteep}, and generically even slower \cite{bfn}. But their constants are not explicit, or far too small to say anything about a nudge one could write down, and the simplest of these theorems need the twist of the orbit to be definite, which fails for the figure-eight.
+
+Problem PC-14359 of the Physics Commons collection \cite{pc} asks for explicit, certified numbers. It goes back to \cite{gcy}, where the twist of the nine orbits below was certified and the question of the stability times was left open. It considers planar motion with masses $1,1,m$, $G=1$, zero angular momentum, and nine linearly stable periodic orbits that start from the collinear configuration $(-1,0),(1,0),(0,0)$. The names moth, butterfly and bumblebee are from \cite{sd}; for the search for such orbits see \cite{hristov}. Let $P$ be the return map to collinear configurations crossed in a fixed direction; each orbit is an elliptic fixed point of a power $P^K$. In linear canonical coordinates $z=(z_1,z_2)\in\mathbb C^2$ in which the linear part of $P^K$ is a product of two rotations, find a certified number $N(r,R)$ of iterations during which every point of the ball of radius $r$ stays in the ball of radius $R$; and decide for which of the nine orbits one can certify a bound $\exp(cr^{-a})$ for all small $r$. The figure-eight is singled out as the key case, because its twist is indefinite.
+
+\subsection{Results}
+The coordinates $z$ are unique up to a rotation of each $z_j$, so $|z|^2=|z_1|^2+|z_2|^2$ is well defined. One iteration of $P^K$ is one period of the orbit; we call it a \emph{lap}.
+
+\begin{theorem}[figure-eight, all small radii]\label{thm:eight}
+For every $0<r\le\EightRmax$, every point with $|z|\le r$ stays in the ball of radius $\max(2r,\,\EightC\,r^{1/3})$ for at least
+\begin{equation*}
+\exp\big(\Eightc\;r^{-2/3}\big)
+\end{equation*}
+laps.
+\end{theorem}
+
+\begin{theorem}[figure-eight, explicit radii]\label{thm:table}
+For the radii $R$ in Table \ref{tab:eight}, every point with $|z|\le R/2$ stays in the ball of radius $R$ for at least the given number of laps; for $R'<\TinyR$ the number is at least $\TinyN\,(\TinyR/R')^{\TinyP}$. Every point with $|z|\le\rMain$ stays in the ball of radius $\RMain$ for at least \NlapsMain\ laps.
+\end{theorem}
+
+\input{tab_eight.tex}
+
+\begin{theorem}[the other orbits]\label{thm:others}
+For the orbits and constants in Table \ref{tab:nine}, every point with $|z|\le r$, $0<r\le r_{\max}$, stays in the ball of radius $\max(2r,Cr^{1/3})$ for at least $\exp(c\,r^{-2/3})$ laps.
+\end{theorem}
+
+\input{tab_nine.tex}
+
+The two kinds of bounds have different purposes (Figure \ref{fig:laps}). The exponential bound answers the question of the problem, it is valid for every small $r$, and it becomes the better one below $r\approx\CrossR$, where the lap numbers have about \CrossDigits\ digits. For larger radii it holds but says little (at $r=r_{\max}$ its value is close to $1$), and Theorem \ref{thm:table} is the useful one.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.78\textwidth]{fig_laps}
+\caption{Figure-eight: the number of decimal digits of the certified lap number as a function of the starting radius $r$. Orange: Theorem \ref{thm:table} (with $R=2r$). Blue: Theorem \ref{thm:eight}. Dashed: the present age of the universe for three solar masses and one astronomical unit.}\label{fig:laps}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{fig_nine}
+\caption{The nine orbits of problem PC-14359, drawn to the same scale. Dots: the initial positions $(-1,0)$, $(1,0)$ and $(0,0)$. Colours distinguish the three bodies. The figure-eight is the only one in which all three follow the same curve.}\label{fig:nine}
+\end{figure}
+
+The radius $r$ is an abstract quantity. For the figure-eight we also certify its physical meaning. Units are such that $G=1$, the masses are $1$ and the outer bodies are at distance $2$ when the three bodies are in line; the bodies then have speeds $0.64$ and $1.27$ and the period is $6.3259$.
+
+\begin{theorem}[any small nudge]\label{thm:any}
+Take the figure-eight at any instant. Change the position and the velocity of each body by arbitrary vectors in space of length at most $\varepsilon_\circ=\epsAny$. Then during at least \NlapsAny\ laps, in the future as well as in the past, the following holds at every time, in the frame of the centre of mass: up to a rotation in space and a change of scale by at most \ScaleAnyPct\ per cent, all three bodies are within the distance $\StayAny$ of the positions that they have on the figure-eight at one common phase.
+\end{theorem}
+
+If the nudge keeps the motion in the plane and gives the system no angular momentum, it may be larger, and the time is longer.
+
+\begin{theorem}[nudges in the plane without spin]\label{thm:phys}
+Take the figure-eight at any instant. Change the position and the velocity of each body, in the plane of the motion, by vectors of length at most $\varepsilon_*=\epsStar$, such that the angular momentum about the centre of mass remains zero. Then during at least \NlapsMain\ laps the following holds at every time, in the frame of the centre of mass: up to a rotation and a change of scale by at most \ScalePct\ per cent, all three bodies are within the distance $\StayUnits$ of the positions that they have on the figure-eight at one common phase.
+\end{theorem}
+
+With solar masses and the astronomical unit as unit of length, the period is $1.0068$ years. Then $\varepsilon_\circ$ is \NudgeKmAny\ km for the positions and \NudgeMsAny\ m/s for the velocities, and \NlapsAny\ laps take at least \NyearsAny\ years, longer than the present age of the universe (Figure \ref{fig:nudge}). If only one of the stars is displaced, and nothing else is changed, \NudgeKmOne\ km are allowed, seven times the diameter of the Earth, and the time is at least \NyearsOne\ years (Corollary \ref{cor:one}). In Theorem \ref{thm:phys} the numbers are \NudgeKm\ km, \NudgeMs\ m/s and \NyearsMain\ years. (A nudged motion may go round a little faster than the figure-eight. By Propositions \ref{prop:phys} and \ref{prop:any} none of its laps is shorter than \LapMinPct\ per cent of a period, and the years are computed with the shortest possible laps.) Of course these are statements about Newton's equations for three point masses, not about real stars, which age, have tides and planets, and are disturbed by their neighbours.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{fig_nudge}
+\caption{Theorem \ref{thm:any} for three solar masses. Left: the figure-eight at a crossing; the coloured band is the certified neighbourhood of the curve, drawn to scale. Right: the allowed displacement of each star, compared with the Earth.}\label{fig:nudge}
+\end{figure}
+
+\subsection{What is new and what is not}
+That \emph{some} exponential bound holds for the figure-eight follows, qualitatively, from known theorems (applied to the suspended map) once the first Birkhoff coefficients are known, because the twist, although indefinite, satisfies a three-jet condition \cite{bfg,bfnsteep}. The ingredients of our proof are standard in Nekhoroshev theory as well: normal forms in which only the nearly resonant terms are kept, the geometry of rational frequencies \cite{lochak}, and the suspension of a map \cite{kp}. What we add is, to our knowledge: (i) explicit and certified constants for actual orbits of the three-body problem; (ii) a version of the argument for three degrees of freedom that uses one normal form of finite order (degree \NzeroEight\ here), has only explicit conditions that a computer can check, and gives the exponent $2/3$ for definite and indefinite twist alike; (iii) lap numbers that are useful at radii one can picture; (iv) the translation into displacements and velocities; (v) a certified stability time for nudges in all directions, with spin, where the reduced problem has seven dimensions. Literature searches on 28 and 30 December 2026 found no earlier certified stability time for the figure-eight.
+
+Explicit stability times are an old subject for other problems. For the Trojan points of the restricted problem they go back to Giorgilli, Delshams, Fontich, Galgani and Sim\'o (1989); a fully rigorous computer-assisted version, with the history, is in \cite{caracciolo}, and there are improvements in \cite{gcp}. For three bodies of which one is much heavier than the others, explicit estimates of Nekhoroshev type around periodic orbits are in \cite{barbieri}; they use that such a system is close to an integrable one, which the figure-eight is not. For halo orbits near the Moon, stability regions for given times were computed from normal forms of a return map in \cite{gimeno}. These works use normal forms at one optimal order. For the invariant tori around the figure-eight and other periodic three-body orbits see \cite{ks17,ccly,hamza,gcy}.
+
+\section{Setting}\label{sec:setting}
+Let $x_1,x_2,x_3\in\mathbb R^2$ be the positions, $p_1,p_2,p_3$ the momenta, $p_1+p_2+p_3=0$, and $A=x_2-x_1$, $B=x_3-x_1$. A \emph{crossing} is an instant at which the bodies are in line, $A\times B=0$. At a crossing let $e=A/|A|$ and
+\begin{equation*}
+Q_1=|A|,\qquad Q_2=B\cdot e,\qquad P_1=p_2\cdot e,\qquad P_2=p_3\cdot e .
+\end{equation*}
+With angular momentum zero, a given energy and a given direction of crossing, these four numbers determine the motion up to translations and rotations: the components of the momenta orthogonal to $e$ follow from $Q_1p_2^\perp+Q_2p_3^\perp=0$ and from the energy. Motions that cross in the opposite direction are mirror images and have the same coordinates. The symplectic form restricted to the section is $dQ_1\wedge dP_1+dQ_2\wedge dP_2$. So the map from one crossing to the next, and the return map $P$ to crossings in a fixed direction, are symplectic maps in the coordinates $(Q,P)$.
+
+For the figure-eight a period contains six crossings, and by symmetry they are all alike: the map $G$ from one crossing to the next, followed by the relabelling $(1,2,3)\to(2,3,1)$, has the orbit as a fixed point, and $P^3=G^6$. We work with $G$. It is a shorter flow, and all bounds are for $G$; six iterations are one lap.
+
+Near the fixed point $X_*$ we write $(Q,P)=X_*+Tz$, where $T$ is symplectic and brings the linear part to the rotation $R_\alpha:z_j\mapsto e^{2\pi i\alpha_j}z_j$, $z_j=x_j+iy_j$. For $G$,
+\begin{equation*}
+\alpha_1=-0.21634875483412502\ldots,\qquad \alpha_2=0.33473712078468856\ldots
+\end{equation*}
+Table \ref{tab:nine} lists the values for the other orbits. Changing the energy only rescales the picture: lengths scale by a factor $\mu$, momenta by $\mu^{-1/2}$, and $z$ by $\mu^{1/4}$. (The programs fix the energy to a floating-point number; the orbit that they enclose is the one with $|x_2-x_1|=2$ up to a relative change of scale below $10^{-11}$, which does not affect any digit given here.)
+
+\section{Enclosing the return maps}\label{sec:enclose}
+Everything below is derived from polynomials with error bounds that enclose the return maps on small polydiscs. We computed them twice, by two programs that share neither code, nor variables, nor error analysis. (The exception is the map in seven variables of Section \ref{sec:any}, which was computed by method A only.)
+
+\textbf{Method A} works in the algebra of convergent power series in the scaled variables $\xi=z/\varrho$, $|\xi_i|\le1$, with the norm $\|f\|=\sum|f_a|$. This is a Banach algebra, $\|fg\|\le\|f\|\|g\|$. A function is stored as a polynomial of degree $n$ with double-double coefficients (above a low degree, between $4$ and $10$ depending on the map, the sums are formed in double precision), together with a bound of the norm of the error for every degree $d\le n$ and one bound for all higher degrees. All operations are enclosures; rounding errors are bounded a priori. The equations of motion are integrated for the unknowns $A$, $B$, $p_2$, $p_3$ and the three inverse distances, for which the right-hand side is polynomial. One step is a Taylor series in time of order $44$ to $48$ with coefficients in the algebra. If $y'=F(y)$ and $y_k$ are the Taylor coefficients, scaled to a unit step, then $y_{k+1}=hF_k/(k+1)$, and any numbers $E_v$ with
+\begin{equation*}
+\frac{\theta h}{K+1}\,\Big[\widehat F\big(\textstyle\sum_{k\le K}\|y_k\|\theta^k+E\big)\Big]_{\text{orders}\ \ge K}\le E,\qquad\theta>1,
+\end{equation*}
+where $\widehat F$ is the majorant of $F$, bound the sum of the omitted terms, $\sum_{k>K}\|y_k\|\theta^k\le E$; at the end of the step they contribute at most $\theta^{-K-1}E$. The accumulated error is transported by the variational equation in moving orthogonal frames (Lohner's method). The time of the next crossing is a function of $\xi$; it is enclosed by a contraction argument in the algebra. The program also verifies the sign of $A\times B$ in between, so that the crossing is the next one for every real initial point of the polydisc. The long orbits are cut at their crossings, each piece is enclosed in its own local canonical coordinates, and the pieces are composed.
+
+\textbf{Method B} uses only integers. Numbers are fixed-point numbers with $200$ fractional bits, functions are polynomials of degree $5$ modulo degree $6$ with one error bound in the $\ell^1$ norm, and one step in time is an approximate polynomial solution $\hat y$ whose defect $\hat y'-hF(\hat y)$ is bounded directly from its coefficients; the distance to the true solution follows from a Gronwall argument in the algebra of power series in $\xi$ and time. An interval Newton argument for the closed chain of pieces proves that the periodic orbit exists and encloses it to within $10^{-50}$. Method B gives the Taylor coefficients of the return map up to degree $5$ \emph{at the exact periodic orbit}, with the errors in Table \ref{tab:checks}.
+
+The two enclosures must overlap, and they do: for each orbit all coefficients up to degree $5$ agree within the error bounds of method A, with a large margin (Table \ref{tab:checks}). In what follows the low degrees are taken from method B and the high degrees and the remainder from method A.
+
+\section{Exact canonical coordinates}\label{sec:coords}
+The frame $T$ used by the programs is only approximately the right one. The next lemma passes to exact coordinates. Norms of matrices are maximal row sums, $J$ is the standard symplectic matrix.
+
+\begin{lemma}\label{lem:coords}
+Let $M$ be a real $4\times4$ matrix with $M^t\Omega M=\Omega$, $\Omega=T^tJT$, $|\Omega-J|\le\epsilon_T$. Suppose $|M-R_{\tilde\alpha}|\le\eta/2$, and let $g$ be the smallest distance between two of the four numbers $e^{\pm2\pi i\tilde\alpha_j}$. If $25(\eta/g+\epsilon_T)\le10^{-3}$, there are $\alpha$ with $|\alpha_j-\tilde\alpha_j|\le\eta/4$ and a real matrix $S$ with $S^{-1}MS=R_\alpha$, $(TS)^tJ(TS)=J$ and $|S-1|\le25(\eta/g+\epsilon_T)$.
+\end{lemma}
+\begin{proof}
+In the coordinates $(z,\bar z)$ the matrix $M$ becomes $\hat R+\Delta$ with $\hat R$ diagonal and $|\Delta|\le\eta$. By Gershgorin's theorem $M$ has one eigenvalue $\mu$ within $\eta$ of each diagonal entry. The set of eigenvalues is invariant under complex conjugation and, because $M$ preserves $\Omega$, under inversion; since the four discs are far apart, $1/\mu=\bar\mu$, so $\mu_j=e^{2\pi i\alpha_j}$ and $|\alpha_j-\tilde\alpha_j|\le\eta/4$. The eigenvector of $\mu_j$ can be normalised as $e_j+u$, $u_j=0$, and $(\hat R_{ii}-\mu_j)u_i=-\Delta_{ij}-(\Delta u)_i$ gives $|u_i|\le(|\Delta_{ij}|+\eta|u|_\infty)/(g-\eta)$, hence $|u|_\infty\le\eta/(g-2\eta)$ and row sums at most $1.01\,\eta/g$ for the matrix of these corrections. The eigenvectors come in complex conjugate pairs, so in real coordinates they give a real matrix $S_0$ with $|S_0-1|\le2.02\,\eta/g$ and $S_0^{-1}MS_0=R_\alpha$. The form $S_0^t\Omega S_0$ is invariant under $R_\alpha$, whose multipliers are distinct, so it is $c_1dx_1\wedge dy_1+c_2dx_2\wedge dy_2$ with $|c_j-1|\le4.1\,\eta/g+1.01\,\epsilon_T$. Dividing the columns of $S_0$ by $\sqrt{c_j}$ we obtain $S$, with $|S-1|\le25(\eta/g+\epsilon_T)$ to spare.
+\end{proof}
+
+In our computations $|S-1|$ is at most \MaxS, and the change from $\xi$ to exact canonical coordinates, including the displacement of the fixed point, is made as an enclosure. From now on $G$ (or $P^K$) is the exact map in exact canonical coordinates: $G(0)=0$ and $DG(0)=R_\alpha$.
+
+\section{Explicit radii: approximate integrals}\label{sec:poly}
+If $k\cdot\alpha\notin\mathbb Z$ for $0<|k|_1\le n$, there is a unique polynomial $J=|z|^2+J_3+\dots+J_n$ without terms that depend on the actions $|z_1|^2,|z_2|^2$ alone in $J_3,\dots,J_n$, such that $J\circ G-J$ has no terms of degree $\le n$; one finds $J_d$ from $J_d\circ R_\alpha-J_d=-(\text{degree }d\text{ part of }J_{<d}\circ G)$. For any truncation $J_{\le k}=|z|^2+J_3+\dots+J_k$ all terms of $J_{\le k}\circ G-J_{\le k}$ have degree at least $k+1$.
+
+\begin{lemma}\label{lem:laps}
+Let $\delta(R)\ge\sup_{|z|\le R}|J_{\le k}\circ G-J_{\le k}|$ and $\sup_{|z|=1}|J_d|\le c_d$. Let $R_1$ be a bound of $|G(z)|$ for $|z|\le R$ and let $\rho^2-\sum c_d\rho^d$ be increasing on $[0,R_1]$. Then every point with $|z|\le r$ stays in the ball of radius $R$ for all iterations up to
+\begin{equation*}
+N(r,R)=\frac{1}{\delta(R)}\Big(R^2-r^2-\sum_{d=3}^kc_d(R^d+r^d)\Big).
+\end{equation*}
+If $\delta(R)=\sum_{d>k}\delta_dR^d$ and $r=R/2$, then $N(R'/2,R')\ge(R/R')^{k-1}N(R/2,R)$ for $R'<R$.
+\end{lemma}
+\begin{proof}
+Let $n$ be the first index with $|G^nz|>R$. Then $R<|G^nz|\le R_1$, so $J_{\le k}(G^nz)\ge R^2-\sum c_dR^d$, while $J_{\le k}(z)\le r^2+\sum c_dr^d$. In each of the $n$ steps $J_{\le k}$ changes by at most $\delta(R)$. The last statement holds because, divided by $R^2$, the bracket increases and, divided by $R^{k+1}$, $\delta$ decreases when $R$ decreases.
+\end{proof}
+
+The polynomial $J$ and all bounds are computed with the enclosure of $G$ (degree $20$ for the figure-eight). Balls, not polydiscs, are used for the norms: a monomial with degrees $m_1,m_2$ in the two planes is at most $(m_1/d)^{m_1/2}(m_2/d)^{m_2/2}R^d$. For each $R$ the best order $k\le20$ is used; it is listed in Table \ref{tab:eight}. This proves Theorem \ref{thm:table}. Table \ref{tab:poly} gives the corresponding numbers for the other orbits.
+
+\input{tab_poly.tex}
+
+\section{A certified normal form of finite order}\label{sec:nf}
+For $d=3,\dots,n_0$ let $\chi_d$ be the homogeneous real polynomial of degree $d$ in $(z,\bar z)$ without terms in the actions alone whose time-one flow removes the non-resonant terms of degree $d-1$ of the map. The composition $\Psi$ of these flows conjugates $G$ to a map of the form
+\begin{equation*}
+\Psi^{-1}\circ G\circ\Psi=R_\alpha\circ T_{\cN}\circ(\mathrm{Id}+\varphi),\qquad\varphi=O(|z|^{n_0}),
+\end{equation*}
+where $T_{\cN}$ rotates $z_j$ by the angle $2\pi\,\partial\cN/\partial I_j$ and $\cN$ is a polynomial in the actions $I_j=\frac12|z_j|^2$ of degree $\lfloor n_0/2\rfloor$ that starts with quadratic terms. The polynomials $\chi_d$ are defined by the exact map. The computer holds a double-double approximation of $\chi_d$ and a bound of the difference, obtained from the error bounds of the map and the smallest divisor $|e^{2\pi ik\cdot\alpha}-1|$, and it bounds the flow of $\chi_d$ by majorants. At each stage what is exactly true for the exact map (vanishing of the removed terms, conservation of the symplectic form) is imposed on the approximation after checking that the approximation is compatible with it. The result is the input described in Section \ref{sec:input}: $\cN$ with error bounds, a radius $r_f$, bounds $\varphi_d$ for the parts of $\varphi$ of each degree, and the size of $\Psi-\mathrm{Id}$.
+
+Table \ref{tab:twist} contains the quadratic and cubic coefficients of $\cN$. They decide the geometry. For the figure-eight the quadratic form is indefinite; it vanishes on the direction $I_2/(I_1+I_2)=0.16498\ldots$ inside the quadrant $I_1,I_2\ge0$. On that direction the cubic form does not vanish, and this is what saves the argument. The determinants $4\cN_{20}\cN_{02}-\cN_{11}^2$ of the quadratic forms for the figure-eight and for moth I, $-15.30307931660\ldots$ and $-1230.08859313\ldots$, agree with the intervals obtained independently in \cite{hamza}. For the figure-eight the eigenvalues, the three coefficients of the quadratic form and the determinant also lie in the intervals that were proved in \cite{ks17}, after a change of scale.
+
+\input{tab_twist.tex}
+
+\input{proof.tex}
+
+\subsection{Conclusion for the nine orbits}
+The conditions (C1)--(C12) were checked for the parameters in Table \ref{tab:param}, by the program that was used to find them and by a second program, written from the text of this section, in interval arithmetic. Theorem \ref{thm:allK} then holds for all $r\le r_0$. For $r_0\le r\le r_{\max}$ the bounds of Section \ref{sec:poly} are larger than $\exp(cr^{-2/3})$: with a fixed order $k$ the difference of the logarithms is a concave function of $\ln(1/r)$, so it is enough to compare at the two ends. This proves Theorems \ref{thm:eight} and \ref{thm:others}. The factor $\frac16$ (for $G$) and the $-1$ in the exponent are absorbed in $c$.
+
+\input{tab_param.tex}
+
+\section{What the radius means for the bodies}\label{sec:phys}
+Theorem \ref{thm:phys} needs two estimates for the figure-eight, one for the way into the coordinates $z$ and one for the way out.
+
+\begin{proposition}\label{prop:phys}
+(i) Let the state of the three bodies be obtained from the figure-eight, at any phase, by changing positions and velocities by vectors of length at most $\varepsilon_*=\epsStar$, with zero angular momentum about the centre of mass. Then the energy changes by a relative amount of at most \ScaleE, and the motion passes through the section, at the crossing nearest to the given phase and less than $0.6$ units of time away, at a point which after rescaling to the energy of the figure-eight has $|z|\le\Cin\,\varepsilon_*<\rMain$.
+
+(ii) A motion with the energy of the figure-eight that passes through the section at a point with $|z|\le\RMain$ stays, up to its next and since its previous crossing, within $\Cout\cdot\RMain<\StayUnits$ of the figure-eight that starts at the same time, in the frame in which the centre of mass is at rest and the lines of the crossing coincide. The time to the next crossing and since the previous one is at least \StepMain\ (for the figure-eight it is \StepSix).
+\end{proposition}
+\begin{proof}
+Both statements are finite computations with method A. For (i) the unknowns are eight relative displacements and the phase. By the choreographic symmetry it is enough to consider the sixth of the period between two crossings, and by the time-reversal symmetry (reverse all velocities and exchange the outer bodies: on the section this is a linear antisymplectic map that fixes $X_*$ and conjugates $G$ to $G^{-1}$, so in the coordinates $z$ it is $z_j\mapsto c_j\bar z_j$ with $|c_j|=1$, and $|z|$ is preserved) it is enough to consider the half of it before a crossing. This interval is divided into \PhasePieces\ parts. On each part the flow to the next crossing, the energy and the scaling are enclosed as polynomials of degree $3$ in the nine variables. The linear part $z=\varepsilon\,A(\tau)d$, $d$ in a product of six unit discs, is bounded with the help of weights $w_i>0$ and a vector $m\in\mathbb R^4$:
+\begin{equation*}
+|Ad|\le\Big(\sum_i\frac1{w_i}\Big)^{1/2}\lambda_{\max}\Big(\sum_iw_i\tilde A_i\tilde A_i^t\Big)^{1/2}+|m|\,|\ell\cdot d|,\qquad\tilde A=A-m\,\ell^t,
+\end{equation*}
+where $\ell$ is the gradient of the angular momentum and $\ell\cdot d$ is of second order in $\varepsilon$, because the angular momentum is zero. The second-order terms and the errors are added. For (ii) the unknowns are the four components of $z$; the flow is enclosed beyond the next crossing, and time reversal gives the statement for the time since the previous one. (The bound \StepMain\ for the time between two crossings was computed with the map in seven variables of Section \ref{sec:any}, without spin.)
+\end{proof}
+
+The first constant cannot be improved much: numerical maximisation of the linear part gives $9.19$. Theorem \ref{thm:phys} follows: by (i) the motion enters the ball of radius $\rMain$, by Theorem \ref{thm:table} it stays in the ball of radius $\RMain$ at all crossings during \NlapsMain\ laps, and (ii) controls it between the crossings.
+
+\input{any.tex}
+
+\section{Checks}\label{sec:checks}
+A computer-assisted proof is as good as its programs. We list what was checked, and by what kind of independent means.
+\begin{itemize}
+\item Return maps: methods A and B agree (Table \ref{tab:checks}). In addition the full equations of motion for the three bodies in Cartesian coordinates were integrated in 50-digit arithmetic from random points of the polydiscs, by a third program, through all crossings of the period, and compared with the polynomial maps. All differences are below the claimed error bounds.
+\item Approximate integrals: for random points with $|z|=R$ the change of $J_{\le k}$ over one step was computed from the third program. It is below the certified bound in all cases; for $k\le9$ the bound exceeds the largest observed change by a factor of only $3$ to $7$, so a mistake in the bound would be visible.
+\item Normal form: the coefficients of $\cN$ up to third order were recomputed from the data of method B alone by a different algorithm (a formal parametrisation of the invariant tori and the loop integrals of their actions). They agree within the error bounds. The quadratic part for the figure-eight was also compared with the published intervals in \cite{ks17}, whose authors used other programs, other coordinates and another scale; all of them contain our values.
+\item Remainder of the normal form: at random points of the polydisc $|z_j|\le r_f$ the map $\Psi^{-1}\circ G\circ\Psi$ was evaluated by integrating the flows of $\chi_3,\dots,\chi_{n_0}$ numerically (a Gauss method with $16$ stages, $170$ fractional bits) and compared with $R_\alpha\circ T_{\cN}$. For all nine orbits the difference is below the claimed bound plus the error bound of the stored polynomials of $G$, and $|\Psi(z)-z|$ is below its bound. For the figure-eight, along two rays, the difference decreases like $|z|^{20}$ (observed exponents $20.1$ to $20.5$, until it reaches the error of the polynomials), as it must for $n_0=20$. For the other orbits the radii are so small that this test sees only mistakes in $\Psi$ and $\cN$.
+\item Conditions (C1)--(C12): second program in interval arithmetic, written from the text.
+\item Long numerical iteration of $G$ in ordinary double precision: over $20\,000$ steps $|z|$ grows by at most $5$, $10$ and $23$ per cent for starting radii $0.0015$, $0.003$ and $0.006$, and some points escape for $r\ge0.012$. Twelve points with $|z|=\rMain$ were followed for a million laps; $|z|$ never grew by more than $7.3$ per cent (the theorem allows $17$), and the largest value was reached within the first hundred laps. This shows that the certified radii are within a factor of about five of the region in which the orbit is stable in practice.
+\item Theorem \ref{thm:phys} from end to end: ten nudges in which all six vectors have length exactly $\varepsilon_*$, five of them in the direction that moves the section point most, were followed for $1000$ laps by direct integration of Newton's equations. The largest distance from the figure-eight was $0.0022$; the theorem allows $\StayUnits$.
+\item Nudges in any direction, map: three bodies in space were integrated in 50-digit arithmetic from $6$ random points with $|z_1|=R_1$, $|z_2|=R_2$, $|\lambda|=s$ (the values for $\varepsilon_\circ$ in Table \ref{tab:any}), turned by random rotations. The differences to the polynomial map are below $3\cdot10^{-5}$ of the claimed bounds. The changes of $J^{(1)}$ and $J^{(2)}$ over one step are smaller than the certified $\delta_1$ and $\delta_2$ by factors of more than $1100$ and $21$ at these points.
+\item Nudges in any direction, way in: a separate program maximised $|z_1|$, $|z_2|$ and $|\lambda|$ at the crossing numerically over all nudges of length $\varepsilon_\circ$, for $25$ phases. It found at most $8.81$, $6.84$ and $5.08$ times $\varepsilon_\circ$; Proposition \ref{prop:any} has $\CinA$, $\CinB$ and $\CinS$. The values at the phases $\tau$ and $\frac16-\tau$ of the period agree, as they must by time reversal. For the displacement of a single body by $\epsOne$ it found at most $2.478$, $1.948$ and $1.272$ times this length; Corollary \ref{cor:one} has $\ConeA$, $\ConeB$ and $\ConeS$.
+\item Theorem \ref{thm:any} from end to end: ten nudges in which all six vectors have length exactly $\varepsilon_\circ$, five of them in the direction with the largest effect, were followed for $1000$ laps with Newton's equations in space (a symplectic method of order $8$). The largest distance from the figure-eight was $0.0027$; the theorem allows $\StayAny$. The map in seven variables was iterated for $100\,000$ laps from $8$ points with the largest $|z_1|$, $|z_2|$ and $|\lambda|$ that Proposition \ref{prop:any} permits; $|z_1|$ and $|z_2|$ never exceeded $0.96\,R_1$ and $0.76\,R_2$.
+\end{itemize}
+The long iterations and the end-to-end tests are simulations and not part of the proof.
+
+\subsection{The last step in Lean}\label{sec:lean}
+The step from the computed bounds to Theorems \ref{thm:any} and \ref{thm:phys} and to Corollary \ref{cor:one} was also written for the proof assistant Lean \cite{lean} and its library Mathlib \cite{mathlib}, and Lean accepted it (file \texttt{lean/LastStep.lean}). The file defines Newton's equations for three equal masses, a nudge of size $\varepsilon$, and what it means to be within a distance of the figure-eight, in the frame of the centre of mass, up to a rotation and a change of scale.
+
+Its assumptions are written out with their numbers. For Theorem \ref{thm:any} they are the properties (a), (b), (c) of Lemma \ref{lem:any} for the last row of Table \ref{tab:any}, and Proposition \ref{prop:any}; for Corollary \ref{cor:one} the same properties with the numbers given in its proof; for Theorem \ref{thm:phys} the hypotheses of Lemma \ref{lem:laps}, and Proposition \ref{prop:phys}. Some facts that the paper shows elsewhere are assumed as well: as long as the bounds hold, the motion continues from one crossing to the next, and between two neighbouring crossings it obeys Newton's equations without collision; $|L|$ is conserved; and time reversal acts on the coordinates of a crossing as described in Section \ref{sec:any}. The figure-eight enters as a solution of Newton's equations with its centre of mass at rest. Lean is not told its starting values. The change back from the rescaled energy was done outside Lean; it turns the shortest times between two crossings into $1.0398$ and $1.0369$.
+
+From these assumptions Lean proves the following. The bounds never fail during the claimed time, so the pieces between the crossings cover every instant. Hence for every start within $\varepsilon_\circ$ of the figure-eight there is a motion that obeys Newton's equations without collision, and is within \StayAny\ of the figure-eight, at every instant during the \NyearsAny\ years after the nudge and the \NyearsAny\ years before it; the same for the displacement of one body by at most $\epsOne$, with $4\cdot10^{10}$ years; and the same for nudges in the plane without spin, with $\varepsilon_*$, \StayUnits\ and \NyearsMain\ years. This covers the first statement of Lemma \ref{lem:laps}, Lemma \ref{lem:any}, the arithmetic with the numbers in all rows of Table \ref{tab:any} and in Corollary \ref{cor:one}, the past, the time between the crossings, and the conversion of laps into years. The proof uses only the three standard axioms of Lean. A second proof checker, nanoda \cite{nanoda}, which was written independently in another language, went through the complete proof with everything it uses from Mathlib ($33\,635$ declarations) and confirmed it. Twelve altered versions, in which a claim was slightly too good, a computed bound was worse than it is, or an assumption was missing, were rejected.
+
+Lean has \emph{not} checked the computed bounds themselves. In the file they are assumptions, and they still rest on our programs. Theorems \ref{thm:eight}, \ref{thm:table} and \ref{thm:others} are not covered.
+
+\subsection{What was not done}
+The map in seven variables was enclosed by one program only (method B was not extended to it), only the last step has been formalised in a proof assistant, the compilers and the floating-point unit are trusted, and no person, the author included, has checked the derivations or the programs line by line yet.
+
+\input{tab_checks.tex}
+
+\section{Limits and open questions}
+Theorem \ref{thm:any} gives a time, not a law. An exponential bound should hold for nudges in all directions as well, but the spin adds a slow precession and the multipliers $1,-1,-1$, and we have not tried to include them in Sections \ref{sec:nf} and following.
+
+All statements about the figure-eight assume that the three masses are exactly equal. Real stars never are, and the figure-eight is linearly stable only for relative mass differences of about $10^{-5}$ (see \cite{li} and the references there). Other stable periodic orbits without a hierarchy tolerate differences of ten per cent and more \cite{li}. A certified statement for such an orbit, for a whole box of masses, would be the natural next step with real stars in mind.
+
+As far as we know, nobody has observed three stars on a figure-eight. In numerical experiments two binaries that meet can leave one behind \cite{heggie}; according to \cite{montgomery} the experiments suggest that the number of such systems lies somewhere between one per galaxy and one per universe. Recent simulations suggest that periodic orbits of this kind form more often than was expected in encounters of two binaries, or of a triple with a single star, and that most of them last only tens to hundreds of periods \cite{braids}. Our theorems do not say how a figure-eight could form, or how often. They say that one with three equal masses would not fall apart by itself for a very long time.
+
+The exponent $2/3$ is not optimal. It is what the simplest geometry gives, in which the frequencies may vary by at most a fraction of $1/K$ over the whole region that the motion may visit. For an elliptic equilibrium with $n$ degrees of freedom, a definite quadratic twist and frequencies without resonances up to order $q$, the general theory has the exponent $(q-3)/(2n)$ \cite{niederman98,fgb} (see \cite{bfn}), which is larger when $q$ is large. A better exponent would not change the practical radii: there the constant $c$ is what matters, and the polynomial bounds of Section \ref{sec:poly} are much better. Between them there is room: at $r=\EightRzero$, where the exponential bound starts, the polynomial bound is still $e^{\MarginEight}$ times larger.
+
+\section*{Code, data and use of AI}
+The programs, the enclosures and the logs of the runs are at \url{https://github.com/PythonSwapCoin/figure-eight-stability}. All computations were done on a laptop. The derivations, the programs and the text were produced with the AI system Claude (Anthropic), working under the direction of the author, who chose the problem.
+
+\input{refs.tex}
+\end{document}

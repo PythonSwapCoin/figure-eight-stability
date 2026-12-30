@@ -1,0 +1,9 @@
+eight      conditions hold for all K>=300.  exponent c=1.555200e-04  r0=8.538150e-10  C=2.807908e-02   closest: C7b 0.985, C8 0.907, C12b 0.052
+m97_80     conditions hold for all K>=200.  exponent c=2.070000e-05  r0=5.809475e-11  C=6.586555e-04   closest: C7b 0.966, C8 0.808, C12b 0.185
+moth2      conditions hold for all K>=100.  exponent c=7.000000e-07  r0=4.190656e-13  C=3.280039e-05   closest: C7b 0.972, C8 0.952, C12b 0.121
+moth1      conditions hold for all K>=100.  exponent c=1.180620e-04  r0=1.414346e-09  C=2.414247e-03   closest: C1r 0.988, C7b 0.966, C7a 0.006
+m31_16     conditions hold for all K>=100.  exponent c=4.109820e-05  r0=2.809868e-10  C=1.014838e-03   closest: C1r 0.989, C7b 0.967, C7a 0.004
+h10        conditions hold for all K>=200.  exponent c=2.639000e-06  r0=2.892305e-12  C=3.389654e-04   closest: C7b 0.960, C8 0.954, C12b 0.859
+butterfly3 conditions hold for all K>=100.  exponent c=1.736600e-06  r0=2.618969e-12  C=7.872079e-05   closest: C1r 0.989, C7b 0.957, C3,2 0.057
+h9         conditions hold for all K>=100.  exponent c=1.263870e-06  r0=4.660219e-12  C=4.538126e-05   closest: C8 0.971, C7b 0.957, C12b 0.903
+bumblebee  conditions hold for all K>=100.  exponent c=4.006480e-06  r0=1.078027e-11  C=2.123788e-04   closest: C1r 0.975, C7b 0.956, C7a 0.001

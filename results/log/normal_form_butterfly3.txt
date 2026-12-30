@@ -1,0 +1,23 @@
+rotation numbers ['0.001736338387667492370753738', '-0.3787283643937921898394963'] +- 9.2e-21 | shift 1.6e-15 | |S-1| 4.2e-17 | sympl. defect 2.5e-25 | agreement of the two integrators (<=1): 2.03e-09
+closest resonance up to order 18: |-1 a1 + 0 a2 - integer| = 0.00173634
+graded norms 3.0e-280 1.0e+00 3.7e-04 2.7e-09 4.1e-14 1.1e-18 3.8e-14 2.0e-14 1.1e-14 6.0e-15 3.2e-15 1.8e-15 9.7e-16 1.5e-15 1.5e-15 1.5e-15 1.5e-15 1.5e-15 1.5e-15 1.5e-15
+  degree  3: min divisor 1.09e-02  |chi|=3.44e-04 +- 3.5e-17  radius factor 0.9961  tail 1.4e-15  er_low 3.7e-14
+  degree  4: min divisor 2.18e-02  |chi|=9.99e-11 +- 2.2e-16  radius factor 0.9922  tail 1.3e-15  er_low 3.6e-14
+  degree  5: min divisor 1.09e-02  |chi|=7.00e-15 +- 1.8e-18  radius factor 0.9883  tail 1.2e-15  er_low 3.6e-14
+  degree  6: min divisor 2.18e-02  |chi|=5.20e-21 +- 1.6e-20  radius factor 0.9845  tail 1.2e-15  er_low 3.5e-14
+  degree  7: min divisor 1.09e-02  |chi|=9.00e-25 +- 4.2e-12  radius factor 0.9806  tail 1.1e-15  er_low 1.8e-14
+  degree  8: min divisor 2.18e-02  |chi|=6.35e-30 +- 1.1e-12  radius factor 0.9768  tail 1.0e-15  er_low 1.8e-14
+  degree  9: min divisor 1.09e-02  |chi|=7.70e-32 +- 1.2e-12  radius factor 0.9730  tail 9.3e-16  er_low 1.8e-14
+  degree 10: min divisor 2.18e-02  |chi|=5.56e-34 +- 3.0e-13  radius factor 0.9692  tail 8.7e-16  er_low 1.7e-14
+  degree 11: min divisor 1.09e-02  |chi|=7.06e-36 +- 3.1e-13  radius factor 0.9654  tail 8.1e-16  er_low 1.7e-14
+  degree 12: min divisor 2.18e-02  |chi|=9.01e-39 +- 7.9e-14  radius factor 0.9616  tail 7.5e-16  er_low 1.6e-14
+  degree 13: min divisor 1.09e-02  |chi|=2.67e-41 +- 8.1e-14  radius factor 0.9579  tail 7.0e-16  er_low 1.6e-14
+  degree 14: min divisor 2.18e-02  |chi|=3.54e-46 +- 8.1e-14  radius factor 0.9541  tail 6.6e-16  er_low 1.6e-14
+  degree 15: min divisor 1.09e-02  |chi|=1.88e-50 +- 1.5e-13  radius factor 0.9504  tail 6.1e-16  er_low 1.5e-14
+  degree 16: min divisor 2.18e-02  |chi|=1.61e-55 +- 6.7e-14  radius factor 0.9467  tail 5.7e-16  er_low 1.5e-14
+  degree 17: min divisor 1.09e-02  |chi|=5.89e-60 +- 1.2e-13  radius factor 0.9430  tail 5.3e-16  er_low 1.5e-14
+  degree 18: min divisor 2.18e-02  |chi|=4.94e-65 +- 5.4e-14  radius factor 0.9393  tail 4.9e-16  er_low 1.4e-14
+time 163.2  final radius 5.533e-08  phi tail 4.6e-16
+N[2,0]=-31.1654049691+-1e-04  N[1,1]=-0.00163957201419+-2e-04  N[0,2]=-0.777541811676+-1e-04
+N[3,0]=-559358.679069+-3e+06  N[2,1]=43.6267792607+-5e+06  N[1,2]=-26.856881148+-5e+06  N[0,3]=-12.3566125514+-3e+06
+twist determinant 96.9296190768202

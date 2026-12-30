@@ -1,0 +1,6 @@
+G          point 22 (scale 1.0): difference 1.69e-21  claimed bound 6.97e-06  ok   time to return 1.0668248435   [12 s]
+G          point 21 (scale 1.0): difference 1.40e-22  claimed bound 6.97e-06  ok   time to return 1.0980446166   [12 s]
+G          point 23 (scale 0.5): difference 1.06e-26  claimed bound 2.13e-10  ok   time to return 1.0420753000   [12 s]
+G          point 32 (scale 1.0): difference 8.19e-22  claimed bound 1.98e-09  ok   time to return 0.9897340797   [15 s]
+G          point 31 (scale 1.0): difference 1.54e-23  claimed bound 1.98e-09  ok   time to return 0.9912591445   [15 s]
+G          point 33 (scale 0.5): difference 7.71e-29  claimed bound 9.45e-16  ok   time to return 1.0517698513   [15 s]

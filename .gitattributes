@@ -1,0 +1,5 @@
+# keep every file byte for byte as it is
+* -text
+*.pdf binary
+*.npz binary
+*.pkl binary

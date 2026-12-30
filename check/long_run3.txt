@@ -1,0 +1,11 @@
+degree 12, 100000 laps, 305 s; largest value relative to the certified bound, |z1|/R1, |z2|/R2, |z|/(R1^2+R2^2)^(1/2), after
+         1 laps: 0.9579 0.7207 0.8386
+        10 laps: 0.9589 0.7396 0.8462
+       100 laps: 0.9593 0.7528 0.8541
+      1000 laps: 0.9595 0.7548 0.8548
+     10000 laps: 0.9595 0.7548 0.8549
+    100000 laps: 0.9595 0.7548 0.8549
+
+real	5m7.444s
+user	0m0.015s
+sys	0m0.045s

@@ -1,0 +1,8 @@
+tables ready 10 s
+k 14 n2 18 eps 1.600e-04  laps 3.03e+10  R/r 1.06 1.42 kappa 0.0110 | q2 gap 5.9e-02 main 2.7e-13 tail 9.9e-16 rnd 2.3e-14 Gerr 2.9e-14 | q1 gap 7.1e-03 main 1.1e-16 tail 5.5e-16 rnd 1.1e-14 Gerr 2.0e-14 [30 s]
+k 14 n2 18 eps 1.680e-04  laps 1.65e+10  R/r 1.05 1.40 kappa 0.0116 | q2 gap 5.9e-02 main 5.2e-13 tail 1.4e-15 rnd 2.5e-14 Gerr 4.5e-14 | q1 gap 4.3e-03 main 2.0e-16 tail 6.0e-16 rnd 1.2e-14 Gerr 3.0e-14 [47 s]
+k 14 n2 18 eps 1.720e-04  laps 1.22e+10  R/r 1.05 1.42 kappa 0.0118 | q2 gap 6.6e-02 main 8.1e-13 tail 2.0e-15 rnd 2.7e-14 Gerr 5.8e-14 | q1 gap 4.1e-03 main 3.2e-16 tail 6.3e-16 rnd 1.3e-14 Gerr 3.8e-14 [63 s]
+
+real	1m8.263s
+user	0m0.045s
+sys	0m0.076s

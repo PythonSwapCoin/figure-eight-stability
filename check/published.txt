@@ -1,0 +1,10 @@
+mode 2: real part of eigenvalue    ours 0.998599982092038389  published [0.9985999820920383, 0.9985999820920384]   inside
+        imaginary part             ours 0.0528968407920606329 published [0.0528968407920606, 0.0528968407920607]   inside
+mode 1: real part of eigenvalue    ours -0.297596667518712949 published [-0.297596667518713, -0.2975966675187129]   inside
+        imaginary part             ours 0.95469169027584849   published [0.9546916902758484, 0.9546916902758485]   inside
+d11 = 2 N02 / sqrt(mu)             ours -37.6092183715372059  published [-37.61, -37.609]   inside
+d12 = N11 / sqrt(mu)               ours 3.510082080575964     published [3.51, 3.511]   inside
+d22 = 2 N20 / sqrt(mu)             ours 0.0811424350952354286 published [0.081, 0.082]   inside
+d11 d22 - d12^2                    ours -15.3723797730754818  published [-15.373, -15.372]   inside
+energy at their scale              ours -1.292970857          published -1.2929708570
+all agree

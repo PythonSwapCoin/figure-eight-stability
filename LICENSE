@@ -1,0 +1,14 @@
+Copyright 2026 Luciano Lilloy
+
+This repository has two kinds of content, under two licences.
+
+1. Text, figures and data (the folder paper/, README.md, log.md, check_output.txt, results/ and the .txt logs in check/):
+   Creative Commons Attribution 4.0 International (CC BY 4.0).
+   Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+2. Programs (all .py files and the .lean file):
+   Apache License, Version 2.0. Full text in LICENSE-APACHE.txt, also at http://www.apache.org/licenses/LICENSE-2.0
+   Distributed on an "AS IS" basis, without warranties or conditions of any kind, either express or implied.
+
+The intervals quoted in check/published.py are facts from T. Kapela and C. Simo, arXiv:1105.3235.
+The programs and the text were produced with the AI system Claude (Anthropic), directed by Luciano Lilloy.

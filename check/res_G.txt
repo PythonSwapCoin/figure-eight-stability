@@ -1,0 +1,7 @@
+G R=2.00e-03  largest |J(G z)-J(z)| / certified bound (6 random points): k=6 5.5e-11/3.1e-10  k=7 1.4e-11/4.2e-11  k=8 3.9e-13/2.7e-12  k=9 1.7e-13/5.1e-13  k=10 5.9e-15/5.3e-14  k=11 3.8e-15/1.4e-14  k=12 1.7e-16/2.1e-14  k=13 1.3e-16/2.2e-13
+G R=4.00e-03  largest |J(G z)-J(z)| / certified bound (6 random points): k=6 7.1e-09/4.0e-08  k=7 3.5e-09/1.1e-08  k=8 2.0e-10/1.4e-09  k=9 1.7e-10/5.3e-10  k=10 1.2e-11/1.1e-10  k=11 1.6e-11/1.1e-10  k=12 1.4e-12/6.5e-10  k=13 2.2e-12/7.2e-09
+G R=6.00e-03  largest |J(G z)-J(z)| / certified bound (6 random points): k=6 1.2e-07/7.0e-07  k=7 9.1e-08/2.8e-07  k=8 7.9e-09/5.5e-08  k=9 1.0e-08/3.1e-08  k=10 1.1e-09/1.2e-08  k=11 2.1e-09/3.1e-08  k=12 2.8e-10/2.8e-07  k=13 6.6e-10/3.2e-06
+
+real	0m28.104s
+user	0m0.015s
+sys	0m0.015s
